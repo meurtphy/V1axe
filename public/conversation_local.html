@@ -166,11 +166,11 @@
 const qs = new URLSearchParams(location.search);
 const shopKey = qs.get('shop') || 'creperie_toulouse';
 const PATHS = {
-  bg: `public/commerce/${shopKey}/bg.jpg`,
-  shopBot: `public/commerce/${shopKey}/commerce_bot.png`,
-  userBot: `public/users/user_bot.png`,
-  shopData: `public/commerce/${shopKey}/data.json`,
-  userSettings: `public/users/settings.json`,
+  bg: `/img/avatars/commerce/${shopKey}/bg.jpg`,
+  shopBot: `/img/avatars/commerce/${shopKey}/commerce_bot.png`,
+  userBot: `/img/avatars/users/user_bot.png`,
+  shopData: `/data/commerce/${shopKey}/data.json`,
+  userSettings: `/data/users/settings.json`,
 };
 
 const DEFAULT_MISSIONS = [
