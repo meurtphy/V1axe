@@ -1,0 +1,10 @@
+{
+  "name": "Pizzeria Napoli",
+  "description": "Pizza napolitaine cuite au feu de bois 🍕",
+  "faq": {
+    "horaires": "Tous les jours 11h-23h",
+    "plats": "Margherita, Quatre Fromages, Sans Gluten",
+    "charger": "Oui, prises disponibles"
+  },
+  "missions": []
+}

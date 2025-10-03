@@ -1,0 +1,10 @@
+{
+  "name": "Crêperie Toulouse",
+  "description": "La meilleure crêperie du centre-ville 🍯",
+  "faq": {
+    "horaires": "Tous les jours 10h-22h",
+    "plats": "Crêpes sucrées, crêpes salées, cidre artisanal",
+    "charger": "Wi-Fi gratuit et prises disponibles"
+  },
+  "missions": []
+}

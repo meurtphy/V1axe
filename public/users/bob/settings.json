@@ -1,0 +1,9 @@
+{
+  "name": "Bob",
+  "preferences": {
+    "lang": "fr",
+    "food": "cafe"
+  },
+  "premium": false,
+  "createdAt": "2025-10-02T16:31:10.469Z"
+}

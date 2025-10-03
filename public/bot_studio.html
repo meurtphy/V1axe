@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Bot Studio v2 · Console DS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="bot_studio.css"/>
+</head>
+<body>
+  <!-- Top bar (DS style) -->
+  <header class="topbar">
+    <div class="brand">Bot Studio <span class="muted">v2</span></div>
+    <div class="modes">
+      <button class="pill" id="modeSimple">Simple</button>
+      <button class="pill dim" id="modeAdvanced">Avancé</button>
+    </div>
+    <div class="grow"></div>
+    <!-- (on supprime Densité & Focus) -->
+    <button class="pill help" id="helpBtn">/help</button>
+  </header>
+
+  <!-- Layout -->
+  <main class="grid">
+    <!-- CONSOLE (gauche) -->
+    <section class="card console">
+      <div class="console-head">
+        <div class="leds">
+          <span class="led red"></span><span class="led yellow"></span><span class="led green"></span>
+        </div>
+        <h1>Console</h1>
+        <span class="mini">/bots/studio</span>
+      </div>
+
+      <div class="console-body">
+        <div class="welcome panel bezel">
+          <div class="sprite">🧱</div>
+          <div class="wel-text">
+            <h3>Welcome back, créateur !</h3>
+            <p class="muted">Prompt Engine • Max ~6K chars</p>
+          </div>
+        </div>
+
+        <div class="twocol">
+          <div class="panel dotted bezel">
+            <h4>Recent activity</h4>
+            <ul class="mono">
+              <li>3m ago  Updated style presets</li>
+              <li>9m ago  Added token estimator</li>
+              <li>1d ago  Improved preview diff</li>
+              <li>2d ago  Export JSON format v1</li>
+            </ul>
+          </div>
+          <div class="panel dotted bezel">
+            <h4>What’s new</h4>
+            <ul class="mono">
+              <li>/tokens shows estimation live</li>
+              <li>/export downloads JSON config</li>
+              <li>/copy copies final prompt</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel solid bezel">
+          <div class="panel-head">
+            <h4>Preview — Prompt final <span class="sub">(mini-prompt + instructions)</span></h4>
+            <div class="actions">
+              <span id="charsCount" class="badge">0 chars</span>
+              <span id="tokenCount" class="badge">~0 tokens</span>
+              <button id="copyFinal" class="btn">Copier</button>
+              <button id="exportJson" class="btn">Exporter JSON</button>
+              <button id="importJson" class="btn">Importer</button>
+            </div>
+          </div>
+          <pre id="previewOut" class="preview mono scan"></pre>
+
+          <details class="details">
+            <summary>Voir les blocs envoyés au LLM</summary>
+            <div id="debugBlocks" class="mono small"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIG (droite) -->
+    <aside class="card config">
+      <div class="tabs">
+        <button class="tab active" data-tab="identite">Identité</button>
+        <button class="tab" data-tab="instructions">Instructions</button>
+        <button class="tab" data-tab="systeme">Système</button>
+      </div>
+
+      <!-- TAB: Identité -->
+      <div class="tabpane show" id="pane-identite">
+        <div class="panel solid bezel">
+          <h4>Identité</h4>
+
+          <label class="field">
+            <span>Nom</span>
+            <input id="nameInput" type="text" placeholder="Ex: Luigi Pizza Bot"/>
+          </label>
+
+          <div class="row2">
+            <label class="field">
+              <span>Tonalité</span>
+              <select id="toneSelect">
+                <option value="pro">Professionnel</option>
+                <option value="friendly">Chaleureux</option>
+                <option value="fun">Fun</option>
+                <option value="dry">Concise</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Langue</span>
+              <select id="langSelect">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field">
+            <span>Choisir un émoticône</span>
+            <div class="emoji-grid" id="emojiGrid" aria-label="Sélection emoji"></div>
+          </div>
+
+          <label class="field">
+            <span>Ou emoji personnalisé</span>
+            <input id="emojiCustom" type="text" inputmode="text" placeholder="Colle ici un emoji (ex: 🍕)"/>
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB: Instructions -->
+      <div class="tabpane" id="pane-instructions">
+        <div class="panel solid bezel">
+          <h4>Instructions (texte libre — devient le “prompt utilisateur”)</h4>
+          <textarea id="userPrompt" rows="10" class="scan" placeholder="Décris la personnalité, ce que le bot doit mettre en avant, les limites, des exemples de réponses…"></textarea>
+        </div>
+      </div>
+
+      <!-- TAB: Système -->
+      <div class="tabpane" id="pane-systeme">
+        <div class="panel solid bezel">
+          <details open>
+            <summary>Mini-prompt système (ajouté par défaut)</summary>
+            <textarea id="sysPrompt" rows="8" class="scan" placeholder="Règles système / format / contraintes…"></textarea>
+          </details>
+
+          <div class="row2 actions mt">
+            <button id="saveConfig" class="btn hi">Enregistrer</button>
+            <button id="resetConfig" class="btn">Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="bot_studio.js"></script>
+</body>
+</html>

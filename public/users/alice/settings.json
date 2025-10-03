@@ -1,0 +1,9 @@
+{
+  "name": "Alice",
+  "preferences": {
+    "lang": "en",
+    "food": "crepe"
+  },
+  "premium": false,
+  "createdAt": "2025-10-02T16:31:10.468Z"
+}

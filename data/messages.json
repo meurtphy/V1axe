@@ -1,0 +1,26 @@
+[
+  {
+    "user": true,
+    "text": "bonjour"
+  },
+  {
+    "bot": true,
+    "text": "Spécialités de crêpes et galettes à Toulouse"
+  },
+  {
+    "user": true,
+    "text": "coucou"
+  },
+  {
+    "bot": true,
+    "text": "Spécialités de crêpes et galettes à Toulouse"
+  },
+  {
+    "bot": true,
+    "text": "[DUEL] winner=luigi"
+  },
+  {
+    "bot": true,
+    "text": "[DUEL] winner=mama"
+  }
+]

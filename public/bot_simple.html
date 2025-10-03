@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Créer un Bot — Mode Simple</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bot_simple.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Bot Studio <span class="tag">v2</span></div>
+    <div class="right">
+      <div class="hud">
+        <span>Tokens</span>
+        <div class="gauge"><div id="tokBar" class="fill" style="width:0%"></div></div>
+        <span id="tokText">0</span>
+      </div>
+      <a class="btn ghost" href="bot_studio.html">Passer en avancé ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Étapes -->
+    <ol class="steps">
+      <li class="step current" data-step="1">Avatar & nom</li>
+      <li class="step" data-step="2">Style rapide</li>
+      <li class="step" data-step="3">Objectif</li>
+    </ol>
+
+    <section id="view1" class="card">
+      <h2>Étape 1 — Choisis un avatar & un nom</h2>
+      <div class="grid g2">
+        <div>
+          <label class="lbl">Émoji (avatar)</label>
+          <div class="emoji-grid" id="emojiGrid">
+            <!-- remplie en JS -->
+          </div>
+          <div class="row gap">
+            <input id="emojiCustom" class="input" placeholder="ou colle un emoji perso (ex: 🍕)">
+            <button id="roll" class="btn">🎲 Aléatoire</button>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Nom du bot</label>
+          <input id="botName" class="input" placeholder="Ex: Luigi Pizza Bot">
+          <p class="hint">Tu pourras tout changer ensuite.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" data-next>Continuer →</button>
+      </div>
+    </section>
+
+    <section id="view2" class="card hidden">
+      <h2>Étape 2 — Style rapide</h2>
+      <div class="grid g2">
+        <div>
+          <label class="lbl">Tonalité</label>
+          <div class="chips" id="toneChips">
+            <button data-val="pro" class="chip sel">Professionnel</button>
+            <button data-val="friendly" class="chip">Chaleureux</button>
+            <button data-val="fun" class="chip">Fun</button>
+            <button data-val="dry" class="chip">Concise/Sèche</button>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Langue</label>
+          <div class="chips" id="langChips">
+            <button data-val="fr" class="chip sel">Français</button>
+            <button data-val="en" class="chip">English</button>
+            <button data-val="es" class="chip">Español</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="lbl">Traits (recommandés)</label>
+      <div class="traits">
+        <label><input type="checkbox" class="trait" data-key="short" checked> Réponses courtes</label>
+        <label><input type="checkbox" class="trait" data-key="nospec" checked> Ne pas inventer</label>
+        <label><input type="checkbox" class="trait" data-key="ask" checked> Demander si info manquante</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" data-prev>← Retour</button>
+        <button class="btn primary" data-next>Continuer →</button>
+      </div>
+    </section>
+
+    <section id="view3" class="card hidden">
+      <h2>Étape 3 — Objectif du bot</h2>
+      <label class="lbl">Que doit faire ton bot ? <span class="muted">(140–280 caractères)</span></label>
+      <textarea id="goal" class="input area" rows="5"
+        placeholder="Ex: conseiller les clients sur le menu, proposer la spécialité, gérer allergènes, horaires, prix et promos."></textarea>
+
+      <details class="preview">
+        <summary>Voir le prompt final</summary>
+        <pre id="previewBox" class="pre"></pre>
+      </details>
+
+      <div class="actions">
+        <button class="btn" data-prev>← Retour</button>
+        <button id="saveBtn" class="btn success">✅ Créer mon bot</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <small>Les réglages sont enregistrés localement. Le mode avancé réutilise ces valeurs.</small>
+  </footer>
+
+  <script src="bot_simple.js"></script>
+</body>
+</html>

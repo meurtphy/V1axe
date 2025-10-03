@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Conversation — Commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="title" id="shopTitle">Commerce</div>
+  <div class="right">
+    <span style="font-size:10px;color:var(--muted)">XP</span>
+    <div class="xpbar"><div id="xp" class="xp"></div></div>
+    <span id="ptsTop" style="font-size:10px;color:var(--muted)">0 pts</span>
+    <button id="btnQuetes" class="btn">📜 Quêtes</button>
+  </div>
+</header>
+
+<main class="scene">
+  <div id="bg" class="bg"></div>
+
+  <!-- Timeline -->
+  <div id="chat" class="chat" aria-live="polite"></div>
+
+  <!-- CTA rapides (masqués pour ne rien casser côté JS) -->
+  <div id="ctas" class="ctas" style="display:none"></div>
+
+  <!-- Zone de saisie dans .row.user (remplace composer-wrap) -->
+  <div class="row user inputbar">
+    <div class="bubble user">
+      <input id="input" placeholder="Écrire un message…">
+    </div>
+    <button id="send">Envoyer</button>
+  </div>
+
+  <!-- Journal de quêtes -->
+  <aside id="panel" class="panel" aria-hidden="true">
+    <div class="panel-head">
+      <strong>Journal</strong>
+      <span class="grow"></span>
+      <button id="btnClosePanel" class="toggle">✕</button>
+    </div>
+    <div id="missions" class="panel-body"></div>
+  </aside>
+
+  <!-- Modale générique -->
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <h3 id="modalTitle">Action requise</h3>
+      <div id="modalFields"></div>
+      <div class="modal-actions">
+        <button id="modalCancel" class="cancel">Annuler</button>
+        <button id="modalOk" class="ok">Valider</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

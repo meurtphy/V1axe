@@ -1,0 +1,10 @@
+{
+  "name": "Café des Lumières",
+  "description": "Un café cosy avec une ambiance rétro ☕",
+  "faq": {
+    "horaires": "Lun-Sam 08h-20h",
+    "plats": "Cafés, thés, pâtisseries maison",
+    "charger": "Prises et Wi-Fi haut débit"
+  },
+  "missions": []
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Duel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="duel.css" />
+</head>
+<body>
+  <!-- Header identique à index.html -->
+  <header>
+    <div class="title" id="duelTitle">Duel</div>
+    <div class="right">
+      <span class="muted">XP</span>
+      <div class="xpbar"><div id="xp" class="xp"></div></div>
+      <span id="ptsTop" class="muted">0 pts</span>
+      <button class="btn" id="btnBack">↩ Retour</button>
+    </div>
+  </header>
+
+  <main class="scene">
+    <div id="bg" class="bg"></div>
+
+    <!-- Cadre d’arène -->
+    <section class="arena">
+      <div class="arena-head" id="arenaHead">Duel</div>
+      <div id="duelLog" class="log" aria-live="polite"></div>
+
+      <!-- Mini-jeu balle vs balle (overlay non bloquant) -->
+      <div class="arena-game" aria-hidden="true">
+        <canvas id="arenaGame"></canvas>
+      </div>
+
+      <!-- toast résultat/manche -->
+      <div id="resultToast" class="toast" hidden>🏆 <span id="winnerTxt"></span></div>
+      <div id="roundToast" class="toast toast-round" hidden><span id="roundTxt"></span></div>
+    </section>
+
+    <!-- HUD style Nintendo DS (clics sur avatar/LP pour attribuer la manche) -->
+    <div class="hud" id="hud">
+      <!-- gauche -->
+      <div class="side left" id="hudLeft">
+        <div class="turn">Votre tour</div>
+        <div class="avatar click-hotzone" id="clickLeftAvatar"><img id="hudLeftAvatar" alt="avatar gauche" /></div>
+        <div class="lp-card click-hotzone" id="clickLeftCard">
+          <div class="lp-ribbon"></div>
+          <div class="lp-label">LP</div>
+          <div class="energy" id="hudLeftEnergy"></div>
+          <div class="lp-value" id="hudLeftLP">2550</div>
+          <div class="pips" id="hudLeftPips">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="cue" aria-hidden="true"></div>
+        </div>
+      </div>
+      <!-- droite -->
+      <div class="side right" id="hudRight">
+        <div class="turn">Tour adverse</div>
+        <div class="avatar click-hotzone" id="clickRightAvatar"><img id="hudRightAvatar" alt="avatar droite" /></div>
+        <div class="lp-card click-hotzone" id="clickRightCard">
+          <div class="lp-ribbon"></div>
+          <div class="lp-label">LP</div>
+          <div class="energy" id="hudRightEnergy"></div>
+          <div class="lp-value" id="hudRightLP">2550</div>
+          <div class="pips" id="hudRightPips">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="cue" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- mini aide raccourcis -->
+    <div class="hint-keys" id="hintKeys">←/A : gauche · →/L : droite</div>
+  </main>
+   <script src="/public/js/not_normalise.js"></script>
+   <script src="duel.js"></script>
+   <script src="duel_game.js"></script>
+
+</body>
+</html>
